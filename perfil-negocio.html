@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil y servicios · PetCare</title>
+<meta name="description" content="PetCare: servicios para mascotas en un solo lugar">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1>Perfil del negocio</h1><p>Esta información es la que ven los dueños en tu ficha.</p></div><a class="btn btn--secundario" id="ver-ficha" href="#">Ver como dueño</a></div>
+  <div id="estado-perfil"></div>
+  <section class="card" aria-labelledby="t-datos">
+    <h2 id="t-datos">Datos del negocio</h2>
+    <form id="perfil-form" class="stack" novalidate style="margin-top:16px">
+      <div class="form-2">
+        <div class="field"><label for="p-nombre">Nombre del negocio</label><input class="input" id="p-nombre" name="nombre" aria-describedby="nombre-msg"><p class="field-msg field-msg--error" id="nombre-msg" hidden></p></div>
+        <div class="field"><label for="p-categoria">Categoría</label><select class="input select" id="p-categoria" name="categoria" aria-describedby="categoria-msg"></select><p class="field-msg field-msg--error" id="categoria-msg" hidden></p></div>
+        <div class="field"><label for="p-barrio">Barrio</label><input class="input" id="p-barrio" name="barrio" aria-describedby="barrio-msg"><p class="field-msg field-msg--error" id="barrio-msg" hidden></p></div>
+        <div class="field"><label for="p-direccion">Dirección o zona de cobertura</label><input class="input" id="p-direccion" name="direccion" aria-describedby="direccion-msg"><p class="field-msg field-msg--error" id="direccion-msg" hidden></p></div>
+        <div class="field"><label for="p-telefono">Teléfono</label><input class="input" id="p-telefono" name="telefono" type="tel" aria-describedby="telefono-msg"><p class="field-msg field-msg--error" id="telefono-msg" hidden></p></div>
+        <div class="field"><label for="p-whatsapp">WhatsApp (opcional)</label><input class="input" id="p-whatsapp" name="whatsapp" type="tel" aria-describedby="whatsapp-msg"><p class="field-msg field-msg--error" id="whatsapp-msg" hidden></p></div>
+      </div>
+      <div class="field"><label for="p-descripcion">Descripción</label><textarea class="input" id="p-descripcion" name="descripcion" maxlength="400" aria-describedby="descripcion-msg desc-cont"></textarea><p class="contador" id="desc-cont">0 / 400</p><p class="field-msg field-msg--error" id="descripcion-msg" hidden></p></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn--primario" type="submit">Guardar datos</button><span id="perfil-status" role="status"></span></div>
+    </form>
+  </section>
+  <section class="card" aria-labelledby="t-serv" style="margin-top:24px">
+    <div class="resultados-head"><div><h2 id="t-serv">Servicios y tarifas</h2><p class="small muted">Precio de referencia por tamaño: pequeño hasta 10 kg, mediano de 10 a 25 kg, grande más de 25 kg.</p></div>
+      <button type="button" class="btn btn--secundario" id="nuevo-servicio"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>Agregar servicio</button></div>
+    <div class="table-scroll"><table class="table tarifas"><thead><tr><th>Servicio</th><th>Duración</th><th class="num">Pequeño</th><th class="num">Mediano</th><th class="num">Grande</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody id="servicios"></tbody></table></div>
+  </section>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script>
+<script src="js/services/cupos.js"></script>
+<script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script>
+<script src="js/services/mascotas.js"></script>
+<script src="js/services/solicitudes.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/perfil-negocio.js"></script>
+</body>
+</html>

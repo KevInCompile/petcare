@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horario y cupos · PetCare</title>
+<meta name="description" content="PetCare: servicios para mascotas en un solo lugar">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1>Horario y capacidad</h1><p>Con esto calculamos los cupos que ven los dueños (franjas de 30 minutos).</p></div></div>
+  <div class="grid-2">
+    <form class="card stack" id="horario-form" novalidate>
+      <h2>Horario semanal</h2>
+      <div class="table-scroll"><table class="horario"><thead><tr><th>Día</th><th>Atiende</th><th>Abre</th><th>Cierra</th></tr></thead><tbody id="dias"></tbody></table></div>
+      <div class="field" style="max-width:320px"><label for="capacidad">Mascotas que atiendes a la vez por franja</label><input class="input" id="capacidad" name="capacidad" type="number" min="1" max="20" inputmode="numeric"></div>
+      <div class="field"><label for="cerrado-fecha">Días especiales en que no atiendes</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input" style="max-width:200px" type="date" id="cerrado-fecha"><button type="button" class="btn btn--secundario" id="agregar-cerrado">Agregar día cerrado</button></div>
+        <ul class="filtros-estado" id="cerrados" aria-label="Días cerrados"></ul></div>
+      <p class="field-msg field-msg--error" id="horario-msg" role="alert" hidden></p>
+      <div style="display:flex;gap:12px;align-items:center"><button class="btn btn--primario" type="submit">Guardar horario</button><span id="horario-status" role="status"></span></div>
+    </form>
+    <aside class="card"><h2 style="font-size:18px">Vista previa</h2><p class="small muted">Así verán tus cupos los dueños en los próximos 7 días.</p><div id="preview" style="margin-top:12px"></div></aside>
+  </div>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script>
+<script src="js/services/cupos.js"></script>
+<script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script>
+<script src="js/services/mascotas.js"></script>
+<script src="js/services/solicitudes.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/horario.js"></script>
+</body>
+</html>

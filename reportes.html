@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportes · PetCare</title>
+<meta name="description" content="PetCare: servicios para mascotas en un solo lugar">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1>Reportes</h1><p id="rep-sub">Cómo le va a tu negocio en PetCare.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div role="group" aria-label="Periodo" id="periodos" class="filtros-estado" style="margin:0"></div>
+    <button type="button" class="btn btn--secundario" id="csv"><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>Descargar CSV</button></div></div>
+  <div class="kpis" id="rep-kpis"></div>
+  <div class="grid-2 grid-mitad">
+    <section class="card" aria-labelledby="t-serv"><h2 id="t-serv" style="font-size:18px;margin-bottom:16px">Servicios más pedidos</h2><div id="rep-servicios"></div></section>
+    <section class="card" aria-labelledby="t-mot"><h2 id="t-mot" style="font-size:18px;margin-bottom:16px">Estados y motivos de rechazo</h2><div id="rep-motivos"></div></section>
+  </div>
+  <section class="card" aria-labelledby="t-res" style="margin-top:24px"><h2 id="t-res" style="font-size:18px;margin-bottom:16px">Reseñas recientes</h2><div id="rep-resenas"></div></section>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script>
+<script src="js/services/cupos.js"></script>
+<script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script>
+<script src="js/services/mascotas.js"></script>
+<script src="js/services/solicitudes.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/reportes.js"></script>
+</body>
+</html>
