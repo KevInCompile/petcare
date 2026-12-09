@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PetCare</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"></head>
+<body><p>Cargando PetCare… Si no avanza, entra a <a href="login.html">login.html</a>.</p>
+<script src="js/util.js"></script><script src="js/data/db.js"></script><script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script><script src="js/services/cupos.js"></script><script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script><script src="js/services/mascotas.js"></script><script src="js/services/solicitudes.js"></script>
+<script>
+  if (!PC.db.inicializado()) PC.seed();
+  const u = PC.auth.sesion();
+  location.replace(u ? PC.auth.inicioDe(u) : "login.html");
+</script></body></html>
