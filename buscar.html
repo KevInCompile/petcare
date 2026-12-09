@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar servicios · PetCare</title>
+<meta name="description" content="PetCare: servicios para mascotas en un solo lugar">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/vendor/driver.css">
+<link rel="stylesheet" href="css/tour.css">
+</head>
+<body>
+<main class="page">
+  <section class="hero" aria-labelledby="t-hero">
+    <h1 id="t-hero">¿Qué necesita tu mascota hoy?</h1>
+    <p id="hero-sub">Elige el servicio y te mostramos quién tiene cupo en los próximos 7 días.</p>
+    <form id="buscador" role="search" novalidate>
+      <div class="cats" role="group" aria-label="Categoría" id="cats"></div>
+      <div class="buscador">
+        <div class="field"><label for="q">Servicio o negocio</label><div class="input-wrap"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg><input class="input input--icono" id="q" name="q" placeholder="Baño, vacunación, paseo…"></div></div>
+        <div class="field"><label for="barrio">Barrio o zona</label><div class="input-wrap"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg><input class="input input--icono" id="barrio" name="barrio" placeholder="Ej.: Modelia" list="barrios"></div><datalist id="barrios"></datalist></div>
+        <div class="field"><label for="dia">Fecha</label><select class="input select" id="dia" name="dia"></select></div>
+        <div class="field"><label for="precioMax">Precio máximo</label><select class="input select" id="precioMax" name="precioMax"><option value="">Cualquiera</option><option value="20000">Hasta $20.000</option><option value="40000">Hasta $40.000</option><option value="60000">Hasta $60.000</option></select></div>
+        <button class="btn btn--primario" type="submit">Buscar</button>
+      </div>
+    </form>
+  </section>
+  <section aria-labelledby="t-res">
+    <div class="resultados-head"><h2 id="t-res">Con cupo cerca de ti</h2><div id="leyenda"></div></div>
+    <p class="sr-only" role="status" id="res-status"></p>
+    <div id="resultados"></div>
+  </section>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script>
+<script src="js/services/cupos.js"></script>
+<script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script>
+<script src="js/services/mascotas.js"></script>
+<script src="js/services/solicitudes.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/vendor/driver.js.iife.js"></script>
+<script src="js/ui/tour.js"></script>
+<script src="js/pages/buscar.js"></script>
+</body>
+</html>

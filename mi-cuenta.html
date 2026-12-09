@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cuenta · PetCare</title>
+<meta name="description" content="PetCare: servicios para mascotas en un solo lugar">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="page page--angosta">
+  <h1>Mi cuenta</h1>
+  <div class="grid-2" style="margin-top:24px">
+    <div class="stack">
+      <section class="card" aria-labelledby="t-mascotas">
+        <div class="resultados-head"><h2 id="t-mascotas">Mis mascotas</h2><button type="button" class="btn btn--secundario" id="nueva-mascota"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>Agregar mascota</button></div>
+        <ul class="lista-sol" id="mascotas" style="margin-top:0"></ul>
+      </section>
+      <section class="card" aria-labelledby="t-datos">
+        <h2 id="t-datos">Mis datos</h2>
+        <form id="datos-form" class="stack" novalidate style="margin-top:16px">
+          <div class="field"><label for="d-nombre">Nombre</label><input class="input" id="d-nombre" name="nombre" aria-describedby="nombre-msg"><p class="field-msg field-msg--error" id="nombre-msg" hidden></p></div>
+          <div class="form-2">
+            <div class="field"><label for="d-tel">Teléfono</label><input class="input" id="d-tel" name="telefono" type="tel" aria-describedby="telefono-msg"><p class="field-msg field-msg--error" id="telefono-msg" hidden></p></div>
+            <div class="field"><label for="d-barrio">Barrio</label><input class="input" id="d-barrio" name="barrio" aria-describedby="barrio-msg"><p class="field-msg field-msg--error" id="barrio-msg" hidden></p></div>
+          </div>
+          <p class="small muted" id="d-email"></p>
+          <div><button class="btn btn--primario" type="submit">Guardar cambios</button></div>
+        </form>
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="card card--panel"><h2>Seguridad</h2><p class="muted small" style="margin:8px 0 12px">Tu sesión se cierra sola tras 30 minutos sin actividad.</p>
+        <button type="button" class="btn btn--secundario btn--bloque" id="cambiar-clave">Cambiar contraseña</button>
+        <button type="button" class="btn btn--texto btn--bloque" id="salir" style="margin-top:8px">Cerrar sesión</button></section>
+      <section class="card card--panel"><h2>Tus datos personales</h2><p class="muted small" style="margin-top:8px">Tratamos tus datos según la Ley 1581 de 2012. Si quieres eliminar tu cuenta, escríbenos y lo hacemos a mano (en el MVP es un proceso manual).</p></section>
+    </aside>
+  </div>
+</main>
+<script src="js/util.js"></script>
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/services/notificaciones.js"></script>
+<script src="js/services/cupos.js"></script>
+<script src="js/services/auth.js"></script>
+<script src="js/services/proveedores.js"></script>
+<script src="js/services/mascotas.js"></script>
+<script src="js/services/solicitudes.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/mi-cuenta.js"></script>
+</body>
+</html>
