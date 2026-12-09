@@ -2,7 +2,7 @@
 
 MVP funcional de **PetCare: Gestión de Servicios para Mascotas**, proyecto de la materia Análisis y Diseño de Sistemas (Corporación Universitaria Iberoamericana, 2026).
 
-Equipo: Juan Esteban Bautista Urrego, Nelson Stiven Ortega Urbano y Kevin Esteban Barón Pérez.
+Estudiante: Kevin Esteban Barón Pérez.
 Docente: Mg. Tatiana Lizbeth Cabrera Vargas.
 
 ## Qué hace
