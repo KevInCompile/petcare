@@ -1,0 +1,55 @@
+/* PetCare · Tokens del UI Kit (Figma, página 1 · variables). Vienen de la maquetación de la Actividad 2: un cambio aquí cambia todo el sitio (RNF12). */
+:root {
+  /* Color · marca */
+  --color-primario: #0F766E;
+  --color-primario-hover: #115E59;
+  --color-primario-suave: #CCFBF1;
+  --color-primario-texto-suave: #134E4A;
+  --color-acento: #F59E0B;
+  /* Color · neutros */
+  --color-fondo: #FAF7F2;
+  --color-superficie: #FFFFFF;
+  --color-panel: #F5F1EA;
+  --color-panel-2: #E7E2D9;
+  --color-hero: #E0F2EE;
+  --color-borde: #E5E1DA;
+  --color-texto: #1F2937;
+  --color-texto-secundario: #4B5563;
+  --color-texto-placeholder: #6B7280;
+  --color-deshabilitado: #E5E7EB;
+  /* Color · estados */
+  --color-error: #B91C1C;
+  --color-pendiente-fondo: #FEF3C7;
+  --color-pendiente-texto: #92400E;
+  --color-aceptada-fondo: #DCFCE7;
+  --color-aceptada-texto: #166534;
+  --color-rechazada-fondo: #FEE2E2;
+  --color-rechazada-texto: #991B1B;
+  --color-info-fondo: #DBEAFE;
+  --color-info-texto: #1E40AF;
+  /* Color · datos (gráficos de reportes) */
+  --color-dato-serie-1: #0D9488;
+  --color-dato-serie-2: #B45309;
+
+  /* Espaciado (múltiplos de 4) */
+  --espacio-4: 4px;  --espacio-8: 8px;  --espacio-12: 12px; --espacio-16: 16px;
+  --espacio-24: 24px; --espacio-32: 32px; --espacio-48: 48px; --espacio-64: 64px;
+
+  /* Radios */
+  --radio-sm: 6px; --radio-md: 8px; --radio-lg: 12px; --radio-xl: 16px; --radio-completo: 999px;
+
+  /* Tipografía: Poppins solo para titulares; los datos (precios, horas, cifras) van en Inter */
+  --fuente-titulo: "Poppins", system-ui, sans-serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+  --texto-display: 600 36px/44px var(--fuente-titulo);
+  --texto-h1: 700 28px/36px var(--fuente-titulo);
+  --texto-h2: 700 20px/28px var(--fuente-titulo);
+  --texto-cuerpo: 400 14px/20px var(--fuente-texto);
+  --texto-etiqueta: 600 13px/18px var(--fuente-texto);
+  --texto-boton: 600 14px/20px var(--fuente-texto);
+  --texto-pie: 400 12px/16px var(--fuente-texto);
+
+  /* Foco visible (WCAG 2.4.7) */
+  --foco: 0 0 0 3px #5EEAD4;
+  --sombra-flotante: 0 8px 24px rgba(31, 41, 55, .16);
+}

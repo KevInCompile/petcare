@@ -1,0 +1,160 @@
+/* PetCare · Base y componentes (equivalen a los componentes del UI Kit de Figma). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-fondo); color: var(--color-texto); font: var(--texto-cuerpo); }
+h1, h2, h3 { margin: 0; color: var(--color-texto); }
+h1 { font: var(--texto-h1); }
+h2 { font: var(--texto-h2); }
+h3 { font: 700 16px/24px var(--fuente-texto); }
+p { margin: 0; }
+a { color: var(--color-primario); font-weight: 700; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: none; box-shadow: var(--foco); border-radius: var(--radio-md); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.muted { color: var(--color-texto-secundario); }
+.small { font: var(--texto-pie); }
+.stack > * + * { margin-top: var(--espacio-16); }
+
+/* ---------- Botón (Tipo: Primario · Secundario · Texto · Peligro) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espacio-8);
+  min-height: 44px; padding: 0 var(--espacio-16); border-radius: var(--radio-md);
+  border: 1.5px solid transparent; font: var(--texto-boton); cursor: pointer; text-decoration: none;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn:hover { text-decoration: none; }
+.btn--primario { background: var(--color-primario); color: #fff; }
+.btn--primario:hover { background: var(--color-primario-hover); }
+.btn--secundario { background: var(--color-superficie); color: var(--color-primario); border-color: var(--color-primario); }
+.btn--secundario:hover { background: var(--color-primario-suave); }
+.btn--texto { background: transparent; color: var(--color-primario); }
+.btn--peligro { background: var(--color-superficie); color: var(--color-error); border-color: var(--color-error); }
+.btn--peligro:hover { background: var(--color-rechazada-fondo); }
+.btn--bloque { width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--color-deshabilitado); color: var(--color-texto-placeholder); border-color: transparent; cursor: not-allowed; }
+
+/* Inicio de sesión con Google. En producción se reemplaza por el botón oficial de
+   Google Identity Services (respeta su guía de marca); aquí, marcador neutro sin el logotipo. */
+.btn--google { background: var(--color-superficie); color: var(--color-texto); border-color: #C9C2B6; width: 100%; position: relative; }
+.btn--google:hover { background: var(--color-panel); }
+.btn--google .g { position: absolute; left: 12px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--color-panel); border: 1px solid var(--color-borde); font: 700 12px/1 var(--fuente-texto); }
+
+.divider { display: flex; align-items: center; gap: var(--espacio-12); color: var(--color-texto-secundario); font: var(--texto-pie); margin: var(--espacio-24) 0; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--color-borde); }
+
+/* ---------- Campo de texto ---------- */
+.field { display: flex; flex-direction: column; gap: var(--espacio-8); }
+.field label, .label { font: var(--texto-etiqueta); }
+.input-wrap { position: relative; }
+.input {
+  width: 100%; min-height: 44px; padding: 10px var(--espacio-12); border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md); background: var(--color-superficie); color: var(--color-texto); font: var(--texto-cuerpo);
+}
+.input::placeholder { color: var(--color-texto-placeholder); }
+.input:focus-visible { border-color: var(--color-primario); box-shadow: var(--foco); outline: none; }
+.input--icono { padding-left: 38px; }
+.input-wrap > .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--color-texto-placeholder); pointer-events: none; }
+.input-wrap > .toggle-pass { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; width: 36px; height: 36px; color: var(--color-texto-placeholder); cursor: pointer; border-radius: var(--radio-md); }
+.field.is-error .input { border-color: var(--color-error); border-width: 1.5px; }
+.field.is-error .input:focus-visible { box-shadow: 0 0 0 3px #FECACA; }
+.field-msg { display: flex; gap: 6px; align-items: flex-start; font: 600 13px/18px var(--fuente-texto); }
+.field-msg--error { color: var(--color-rechazada-texto); }
+.field-help { font: var(--texto-pie); color: var(--color-texto-secundario); }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font: 400 13px/18px var(--fuente-texto); }
+.rules li { color: var(--color-texto-secundario); }
+.rules li::before { content: "○  "; }
+.rules li.ok { color: var(--color-aceptada-texto); }
+.rules li.ok::before { content: "✓  "; font-weight: 700; }
+.rules li.bad { color: var(--color-rechazada-texto); }
+.rules li.bad::before { content: "✕  "; font-weight: 700; }
+.check { display: flex; gap: var(--espacio-8); align-items: flex-start; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--color-primario); }
+
+/* ---------- Chip de filtro ---------- */
+.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--espacio-12); border-radius: var(--radio-completo);
+  border: 1px solid var(--color-borde); background: var(--color-superficie); color: var(--color-texto); font: 500 13px/18px var(--fuente-texto); cursor: pointer; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+
+/* ---------- Etiqueta de estado (7 variantes; icono + texto, nunca solo color) ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--radio-completo); font: 600 12px/18px var(--fuente-texto); white-space: nowrap; }
+.badge svg { width: 12px; height: 12px; }
+.badge--pendiente { background: var(--color-pendiente-fondo); color: var(--color-pendiente-texto); }
+.badge--aceptada { background: var(--color-aceptada-fondo); color: var(--color-aceptada-texto); }
+.badge--rechazada { background: var(--color-rechazada-fondo); color: var(--color-rechazada-texto); }
+.badge--propuesta { background: var(--color-info-fondo); color: var(--color-info-texto); }
+.badge--cancelada { background: var(--color-deshabilitado); color: var(--color-texto); }
+.badge--expirada { background: var(--color-fondo); color: var(--color-texto-secundario); box-shadow: inset 0 0 0 1px var(--color-borde); }
+.badge--completada { background: var(--color-primario-suave); color: var(--color-primario-texto-suave); }
+
+/* ---------- Disponibilidad / Día (tira) ---------- */
+.strip { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.day { flex: 1 1 0; min-width: 0; max-width: 40px; min-height: 46px; border-radius: var(--radio-md); display: grid; place-content: center; text-align: center; font: 600 12px/14px var(--fuente-texto); }
+.day b { display: block; font: 700 13px/17px var(--fuente-texto); }
+.strip { gap: 4px; }
+.day--con { background: var(--color-primario-suave); color: var(--color-primario-texto-suave); }
+.day--pocos { background: var(--color-superficie); color: var(--color-primario); box-shadow: inset 0 0 0 1.5px var(--color-primario); }
+.day--sin { background: var(--color-fondo); color: var(--color-texto-secundario); box-shadow: inset 0 0 0 1px var(--color-texto-placeholder); outline: 1px dashed var(--color-texto-placeholder); outline-offset: -1px; }
+.day--cerrado { background: var(--color-deshabilitado); color: var(--color-texto-secundario); }
+.day--cerrado span { text-decoration: line-through; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--espacio-12); list-style: none; padding: 0; margin: var(--espacio-8) 0 0; font: var(--texto-pie); color: var(--color-texto-secundario); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 14px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Tarjeta, aviso, toast ---------- */
+.card { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio-lg); padding: var(--espacio-24); }
+.card--panel { background: var(--color-panel); }
+.alert { display: flex; gap: var(--espacio-12); padding: var(--espacio-16); border-radius: var(--radio-md); }
+.alert > svg { flex: none; }
+.alert strong { display: block; margin-bottom: 2px; }
+.alert--error { background: var(--color-rechazada-fondo); color: var(--color-texto); }
+.alert--error strong { color: var(--color-rechazada-texto); }
+.alert--ok { background: var(--color-aceptada-fondo); }
+.alert--ok strong { color: var(--color-aceptada-texto); }
+.alert--info { background: var(--color-info-fondo); }
+.alert--info strong { color: var(--color-info-texto); }
+.alert--pendiente { background: var(--color-pendiente-fondo); }
+.alert--pendiente strong { color: var(--color-pendiente-texto); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); display: flex; align-items: center; gap: var(--espacio-12);
+  padding: var(--espacio-12) var(--espacio-16); border-radius: var(--radio-md); background: var(--color-texto); color: #fff; box-shadow: var(--sombra-flotante); z-index: 50; }
+.toast[hidden] { display: none; }
+.toast p { flex: 1; }
+.toast small { display: block; color: var(--color-primario-suave); font: var(--texto-pie); }
+.toast button { background: none; border: 0; color: var(--color-primario-suave); font: var(--texto-boton); cursor: pointer; min-height: 44px; padding: 0 8px; }
+
+/* ---------- Pestañas ---------- */
+.tabs { display: flex; gap: var(--espacio-24); border-bottom: 1px solid var(--color-borde); overflow-x: auto; }
+.tab { border: 0; background: none; padding: var(--espacio-12) 0; font: 500 15px/20px var(--fuente-texto); color: var(--color-texto-secundario); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--color-primario); font-weight: 700; border-bottom-color: var(--color-primario); }
+
+/* ---------- Avatar ---------- */
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--color-primario-suave); color: var(--color-primario-texto-suave); display: grid; place-items: center; font: 700 12px/1 var(--fuente-texto); flex: none; }
+
+/* ---------- Tabla ---------- */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font: 700 13px/18px var(--fuente-texto); color: var(--color-texto-secundario); padding: var(--espacio-12); border-bottom: 1px solid var(--color-borde); }
+.table td { padding: var(--espacio-12); border-bottom: 1px solid var(--color-borde); vertical-align: middle; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll, .chart-scroll { position: relative; overflow-x: auto; }
+
+/* Tarifas: tabla en escritorio, tarjeta por servicio en móvil (cada campo con su etiqueta visible) */
+.tarifas { min-width: 680px; }
+.tarifas td:first-child { width: 26%; }
+@media (max-width: 640px) {
+  .tarifas { min-width: 0; }
+  .tarifas thead { display: none; }
+  .tarifas, .tarifas tbody, .tarifas tr { display: block; }
+  .tarifas tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio-8) var(--espacio-12);
+    padding: var(--espacio-16) 0; border-bottom: 1px solid var(--color-borde); position: relative; }
+  .tarifas td { display: block; padding: 0; border: 0; width: auto !important; }
+  .tarifas td::before { content: attr(data-label); display: block; font: var(--texto-etiqueta); margin-bottom: 4px; }
+  .tarifas td:first-child { grid-column: 1 / -1; padding-right: 48px; }
+  .tarifas td:nth-child(2) { grid-column: 1 / -1; max-width: 50%; }
+  .tarifas td.acciones { position: absolute; top: var(--espacio-16); right: 0; }
+  .tarifas td.acciones::before { content: none; }
+  .tarifas td:not(:first-child) .input { padding-left: 8px; padding-right: 8px; }
+}
+/* Gráficos SVG: en pantallas angostas conservan un tamaño legible y se desplazan dentro de su tarjeta */
+@media (max-width: 480px) { .chart-scroll > svg { min-width: 380px; } }

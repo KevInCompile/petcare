@@ -1,0 +1,62 @@
+/* PetCare · Estilo de la visita guiada (Driver.js) con los tokens del UI Kit. Equivale al popover de T05–T08 en Figma. */
+.driver-popover.petcare-tour {
+  font-family: var(--fuente-texto); color: var(--color-texto);
+  background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-flotante);
+  padding: 48px var(--espacio-24) var(--espacio-16);
+  min-width: 0; width: min(400px, calc(100vw - 32px)); max-width: min(400px, calc(100vw - 32px));
+}
+.driver-popover.petcare-tour * { font-family: var(--fuente-texto); }
+.driver-popover.petcare-tour .driver-popover-arrow { border-color: var(--color-superficie); }
+.driver-popover.petcare-tour .driver-popover-arrow-side-left { border-right-color: transparent; border-bottom-color: transparent; border-top-color: transparent; }
+.driver-popover.petcare-tour .driver-popover-arrow-side-right { border-left-color: transparent; border-bottom-color: transparent; border-top-color: transparent; }
+.driver-popover.petcare-tour .driver-popover-arrow-side-top { border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; }
+.driver-popover.petcare-tour .driver-popover-arrow-side-bottom { border-left-color: transparent; border-top-color: transparent; border-right-color: transparent; }
+
+/* Encabezado: «Paso n de 3» a la izquierda y «Saltar recorrido» a la derecha */
+.driver-popover.petcare-tour .driver-popover-progress-text {
+  position: absolute; top: 16px; left: var(--espacio-24);
+  font: 600 12px/20px var(--fuente-texto); color: var(--color-texto-secundario);
+}
+.driver-popover.petcare-tour .driver-popover-close-btn {
+  top: 4px; right: 8px; width: auto; height: 44px; padding: 0 var(--espacio-16);
+  font: 700 12px/44px var(--fuente-texto); color: var(--color-primario); border-radius: var(--radio-md);
+}
+.driver-popover.petcare-tour .driver-popover-close-btn:hover { text-decoration: underline; color: var(--color-primario-hover); }
+.driver-popover.petcare-tour .driver-popover-title { font: 700 16px/24px var(--fuente-texto); color: var(--color-texto); }
+.driver-popover.petcare-tour .driver-popover-description { font: 400 14px/21px var(--fuente-texto); color: var(--color-texto); margin-top: var(--espacio-8); }
+
+/* Pie: puntos de avance + botones del UI Kit */
+.driver-popover.petcare-tour .driver-popover-footer { margin-top: var(--espacio-16); gap: var(--espacio-12); }
+.driver-popover.petcare-tour .tour-puntos { display: flex; gap: 6px; }
+.driver-popover.petcare-tour .tour-puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-panel-2); }
+.driver-popover.petcare-tour .tour-puntos i.on { background: var(--color-primario); }
+.driver-popover.petcare-tour .driver-popover-navigation-btns { gap: var(--espacio-8); }
+.driver-popover.petcare-tour .driver-popover-navigation-btns button + button { margin-left: 0; }
+.driver-popover.petcare-tour .driver-popover-footer button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--espacio-16);
+  border-radius: var(--radio-md); font: var(--texto-boton); text-shadow: none; cursor: pointer; text-align: center;
+  background: var(--color-superficie); color: var(--color-primario); border: 1px solid var(--color-primario);
+}
+.driver-popover.petcare-tour .driver-popover-footer button:hover { background: var(--color-primario-suave); }
+.driver-popover.petcare-tour .driver-popover-footer .driver-popover-next-btn { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+.driver-popover.petcare-tour .driver-popover-footer .driver-popover-next-btn:hover { background: var(--color-primario-hover); }
+.driver-popover.petcare-tour button:focus-visible { outline: none; box-shadow: var(--foco); }
+
+/* Bienvenida (sin elemento resaltado): centrada, ícono y dos botones apilados */
+.driver-popover.petcare-tour--bienvenida { padding-top: var(--espacio-24); text-align: center; }
+.driver-popover.petcare-tour--bienvenida .tour-icono {
+  display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto var(--espacio-16);
+  border-radius: 50%; background: var(--color-primario-suave); color: var(--color-primario-texto-suave);
+}
+.driver-popover.petcare-tour--bienvenida .driver-popover-title { font: 700 20px/28px var(--fuente-titulo); }
+.driver-popover.petcare-tour--bienvenida .driver-popover-description { color: var(--color-texto-secundario); }
+.driver-popover.petcare-tour--bienvenida .driver-popover-footer { justify-content: center; }
+.driver-popover.petcare-tour--bienvenida .driver-popover-navigation-btns { flex-direction: column; align-items: stretch; max-width: 280px; margin: 0 auto; }
+.driver-popover.petcare-tour--bienvenida .driver-popover-footer button { min-height: 44px; }
+.driver-popover.petcare-tour--bienvenida .driver-popover-footer .tour-ahora-no { border-color: transparent; background: transparent; }
+.driver-popover.petcare-tour--bienvenida .driver-popover-footer .tour-ahora-no:hover { background: var(--color-panel); }
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-fade .driver-overlay, .driver-fade .driver-popover { animation: none; }
+}
