@@ -215,6 +215,20 @@ const ok = (cond, msg) => { if (cond) log("OK", msg); else { fallos++; console.l
   await mp.screenshot({ path: CAP + "25_movil_panel_proveedor.png" });
   await mp.goto(BASE + "perfil-negocio.html"); await mp.screenshot({ path: CAP + "26_movil_perfil.png" });
 
+  // Mejoras de la evaluación heurística (celular, 375 px)
+  await mp.goto(BASE + "panel.html"); await mp.waitForSelector(".sol--quien");
+  ok(await mp.isVisible(".salir-movil"), "H3: el proveedor ve el botón Cerrar sesión en el celular");
+  const anchoSol = await mp.evaluate(() => { const li = document.querySelector(".sol--quien"), ex = li.querySelector(".sol__explica"); return ex.getBoundingClientRect().width / li.getBoundingClientRect().width; });
+  ok(anchoSol > 0.8, "H8: la solicitud del proveedor usa todo el ancho de la tarjeta en el celular (" + anchoSol.toFixed(2) + ")");
+  await mp.click("#btn-notif");
+  const rn = await mp.evaluate(() => { const r = document.querySelector("#notif-panel").getBoundingClientRect(); return [r.left, r.right, innerWidth]; });
+  ok(rn[0] >= 0 && rn[1] <= rn[2], "H1: el panel de notificaciones queda dentro de la pantalla del celular");
+  await mp.keyboard.press("Escape");
+  await mp.goto(BASE + "proveedor.html?id=p_patitas"); await mp.waitForSelector(".tarifas-ver");
+  const corte = await mp.evaluate(() => { const t = document.querySelector(".table-scroll"); return t.scrollWidth - t.clientWidth; });
+  ok(corte <= 1, "H1/H6: las tarifas del detalle se ven completas en el celular, sin desplazar (" + corte + " px)");
+
+
   // desbordes horizontales en varios anchos
   const paginas = ["panel.html", "perfil-negocio.html", "horario.html", "reportes.html", "proveedor.html?id=p_patitas"];
   const paginasD = ["buscar.html", "proveedor.html?id=p_patitas", "solicitar.html?id=p_patitas", "mis-solicitudes.html?filtro=todas", "mi-cuenta.html"];
@@ -225,6 +239,9 @@ const ok = (cond, msg) => { if (cond) log("OK", msg); else { fallos++; console.l
   }
   await mp.evaluate(() => PC.auth.salir()); await mp.waitForURL(/login/);
   await mp.click('[data-demo="laura@petcare.demo"]'); await mp.click("#login-form button[type=submit]"); await mp.waitForURL(/buscar/);
+  await mp.setViewportSize({ width: 375, height: 780 }); await mp.goto(BASE + "buscar.html"); await mp.waitForSelector(".prov-card");
+  await mp.fill("#barrio", "Zzz"); await mp.click("#buscador button[type=submit]"); await mp.waitForSelector(".vacio"); await mp.waitForTimeout(900);
+  ok((await mp.evaluate(() => scrollY)) > 100, "H1: en el celular, al buscar se baja a los resultados");
   for (const w of [320, 375, 414, 768, 1024, 1280, 1920]) {
     await mp.setViewportSize({ width: w, height: 800 });
     for (const p of [...paginasD, "login.html", "registro.html"]) { await mp.goto(BASE + p); const o = await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) desb.push(`${p}@${w}:${o}px`); }

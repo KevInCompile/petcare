@@ -111,6 +111,18 @@ npm install
 npm test          # usa Google Chrome instalado; o CHROME_PATH=/ruta/a/chrome npm test
 ```
 
+## Evaluación heurística
+
+El MVP se revisó con las 10 heurísticas de Nielsen en computador y en celular (sección 8 del documento de la entrega). Los cinco problemas de severidad 3 eran del celular y ya están corregidos:
+
+- El proveedor puede cerrar sesión desde la barra superior (`js/ui/layout.js`).
+- El panel de notificaciones queda dentro de la pantalla (`css/app.css`).
+- Las solicitudes del panel del proveedor usan todo el ancho de la tarjeta (`css/app.css`).
+- Al buscar en el celular la pantalla baja sola a los resultados (`js/pages/buscar.js`).
+- Las tarifas del detalle del proveedor se ven como una tarjeta por servicio (`js/pages/proveedor.js` y `css/app.css`).
+
+La prueba automática tiene una comprobación por cada mejora.
+
 ## Límites del MVP (lo que queda para después)
 
 - No hay servidor: cada navegador tiene sus propios datos. Para que dueño y proveedor usen la misma información desde equipos distintos hace falta un backend (por ejemplo Node.js con una base de datos).

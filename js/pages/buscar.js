@@ -81,7 +81,13 @@
       <a class="btn btn--secundario" href="solicitar.html?id=${prov.id}&servicio=${ultima.servicioId}${m ? "&mascota=" + m.id : ""}">Solicitar de nuevo</a></div>`;
   }
 
-  form.addEventListener("submit", (e) => { e.preventDefault(); buscar(); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); buscar();
+    if (matchMedia("(max-width: 860px)").matches) {   // en el celular los resultados quedan debajo del formulario
+      const t = $("#t-res"); t.style.scrollMarginTop = "80px";
+      t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  });
   ["dia", "precioMax"].forEach((k) => form[k].addEventListener("change", buscar));
   pintar({ q: form.q.value, barrio: form.barrio.value, dia: form.dia.value, precioMax: form.precioMax.value, categoria, tamano: mascota ? mascota.tamano : "pequeno" });
 

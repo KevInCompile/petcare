@@ -30,7 +30,8 @@
   }
   const wa = prov.whatsapp ? `https://wa.me/57${prov.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hola, vi ${prov.nombre} en PetCare y quiero preguntar por un servicio.`)}` : "";
   const th = (t, k) => `<th class="num" ${k === tam ? 'style="color:var(--color-primario)"' : ""}>${t}${k === tam ? ` <span class="sr-only">(tamaño de ${esc(mascota.nombre)})</span>` : ""}</th>`;
-  const td = (s, k) => `<td class="num" ${k === tam ? 'style="font-weight:700;background:var(--color-primario-suave)"' : ""}>${PC.precio(s.precios[k])}</td>`;
+  const ROT = { pequeno: "Pequeño", mediano: "Mediano", grande: "Grande" };
+  const td = (s, k) => `<td class="num" data-label="${ROT[k]}${k === tam ? " (" + esc(mascota.nombre) + ")" : ""}" ${k === tam ? 'style="font-weight:700;background:var(--color-primario-suave)"' : ""}>${PC.precio(s.precios[k])}</td>`;
 
   cont.innerHTML = `${esProveedor ? `<a class="volver" href="perfil-negocio.html">${PC.ico("i-arrow-left", 18)}Volver a mi perfil</a>` : `<a class="volver" href="buscar.html" data-volver>${PC.ico("i-arrow-left", 18)}Resultados</a>`}
     <div class="detalle-head">
@@ -42,8 +43,8 @@
     <div class="grid-2">
       <div>
         <section class="card seccion" aria-labelledby="t-serv"><h2 id="t-serv">Servicios y tarifas</h2>
-          <div class="table-scroll"><table class="table"><caption class="sr-only">Precio de referencia por tamaño de mascota</caption><thead><tr><th>Servicio</th><th>Duración</th>${th("Pequeño", "pequeno")}${th("Mediano", "mediano")}${th("Grande", "grande")}</tr></thead>
-          <tbody>${prov.servicios.map((s) => `<tr><td>${esc(s.nombre)}</td><td class="num">${s.duracion} min</td>${td(s, "pequeno")}${td(s, "mediano")}${td(s, "grande")}</tr>`).join("")}</tbody></table></div>
+          <div class="table-scroll"><table class="table tarifas-ver"><caption class="sr-only">Precio de referencia por tamaño de mascota</caption><thead><tr><th>Servicio</th><th>Duración</th>${th("Pequeño", "pequeno")}${th("Mediano", "mediano")}${th("Grande", "grande")}</tr></thead>
+          <tbody>${prov.servicios.map((s) => `<tr><td>${esc(s.nombre)}</td><td class="num" data-label="Duración">${s.duracion} min</td>${td(s, "pequeno")}${td(s, "mediano")}${td(s, "grande")}</tr>`).join("")}</tbody></table></div>
           <p class="small muted" style="margin-top:8px">Precio de referencia: el proveedor lo confirma al aceptar. Pagas directamente al proveedor.</p></section>
         <section class="card seccion" aria-labelledby="t-disp"><h2 id="t-disp">Disponibilidad en los próximos 7 días</h2>${PC.comp.tira(dias, { compacta: false })}${PC.comp.leyenda()}</section>
         <section class="card seccion" aria-labelledby="t-sobre"><h2 id="t-sobre">Sobre nosotros</h2><p>${esc(prov.descripcion || "Este proveedor aún no escribe su descripción.")}</p></section>

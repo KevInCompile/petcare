@@ -72,13 +72,13 @@
         <button type="button" class="btn btn--texto salir" data-salir>${ico("i-logout")}Cerrar sesión</button>
       </aside><div><header class="topbar"><h1 class="topbar__titulo">${esc(titulo || "")}</h1><div class="acciones">
         <button type="button" class="icon-btn" id="tour-btn" aria-label="Ayuda: repetir la visita guiada">${ico("i-help", 22)}</button>
-        ${campana(u)}<span class="avatar" title="${esc(u.nombre)}">${esc(PC.iniciales(prov ? prov.nombre : u.nombre))}</span></div></header></div>`;
+        ${campana(u)}<button type="button" class="icon-btn salir-movil" data-salir aria-label="Cerrar sesión">${ico("i-logout", 22)}</button><span class="avatar" title="${esc(u.nombre)}">${esc(PC.iniciales(prov ? prov.nombre : u.nombre))}</span></div></header></div>`;
     main.replaceWith(wrap);
     main.classList.add("content"); main.id = "main";
     wrap.lastElementChild.appendChild(main);
     main.insertAdjacentHTML("afterend", pieDemo());
     document.body.insertAdjacentHTML("beforeend", `<nav class="bottom-nav" aria-label="Menú del proveedor (móvil)">${nav.map(([k, h, t, i]) => `<a href="${h}" ${k === activa ? 'aria-current="page"' : ""}>${ico(i)}${t.split(" ")[0]}</a>`).join("")}</nav>`);
-    $("[data-salir]").addEventListener("click", PC.auth.salir);
+    $$("[data-salir]").forEach((b) => b.addEventListener("click", PC.auth.salir));
     activarCampana(u);
   }
 

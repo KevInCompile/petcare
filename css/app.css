@@ -215,3 +215,26 @@ textarea.input { min-height: 96px; resize: vertical; font-family: var(--fuente-t
 .grid-sol { grid-template-columns: minmax(0, 1fr) 340px; }
 .grid-mitad { grid-template-columns: 1fr 1fr; }
 @media (max-width: 960px) { .grid-sol, .grid-mitad { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Ajustes tras la evaluación heurística (celular) ---------- */
+.salir-movil { display: none; }
+@media (max-width: 860px) {
+  .salir-movil { display: grid; }
+  /* La campana abre el panel dentro de la pantalla y no se sale por la izquierda (H1, H8) */
+  .notif-panel { position: fixed; top: 60px; left: 12px; right: 12px; width: auto; }
+}
+@media (max-width: 560px) {
+  /* Tarjeta de solicitud del proveedor: una columna ancha en vez de una columna angosta (H8) */
+  .sol--quien { grid-template-columns: auto minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  /* Tarifas del detalle: una tarjeta por servicio, así el precio del tamaño de la mascota se ve sin desplazar (H1, H6) */
+  .tarifas-ver thead { display: none; }
+  .tarifas-ver, .tarifas-ver tbody, .tarifas-ver tr { display: block; }
+  .tarifas-ver tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio-8); padding: var(--espacio-12) 0; border-bottom: 1px solid var(--color-borde); }
+  .tarifas-ver td { display: block; padding: 0; border: 0; text-align: left; }
+  .tarifas-ver td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  .tarifas-ver td:nth-child(2) { grid-column: 1 / -1; color: var(--color-texto-secundario); margin-bottom: var(--espacio-4); }
+  .tarifas-ver td:nth-child(n+3) { padding: var(--espacio-8); border-radius: var(--radio-md); }
+  .tarifas-ver td:nth-child(n+3)::before { content: attr(data-label); display: block; font: var(--texto-pie); font-weight: 600; color: var(--color-texto-secundario); margin-bottom: 2px; }
+}
